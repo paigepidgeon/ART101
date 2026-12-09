@@ -1,13 +1,19 @@
 body {
-  background-image: url("spiderwebackground.png");
-background-repeat: no-repeat;
+    background-image: url("spiderwebackground.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+    padding: 20px;
+    font-family: sans-serif;
 }
 
 .text-box {
-    background: white; 
-    padding: 15px; 
-    margin: 15px 0; 
-    display: inline-block; 
+    background: rgba(255, 255, 255, 0.9);
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 8px;
 }
 
 #page {
@@ -16,8 +22,33 @@ background-repeat: no-repeat;
     padding: 30px;
 }
 
+.environment-zone {
+    min-height: 150px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-start;
+}
+
+.main-zone {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    align-items: center;
+    min-height: 300px;
+}
+
+.main-zone h1 {
+    margin: 0;
+}
+
+.scene-note {
+    max-width: 180px;
+}
+
 #spider {
-    transition: transform 1s ease-in-out; 
+    width: 220px;
+    height: auto;
+    transition: transform 1s ease-in-out;
 }
 
 #spider:hover {

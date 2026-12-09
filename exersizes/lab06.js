@@ -1,41 +1,41 @@
 
 let following = false;
 
+const creature = document.querySelector("#creature");
+const thought = document.querySelector("#thought");
+const status = document.querySelector("#status");
 
-$("#creature").click(function () {
-  $(this).toggleClass("transformed");
-  $("#status").text("The creature changed shape.");
+creature.addEventListener("click", function () {
+  creature.classList.toggle("transformed");
+  status.textContent = "The creature changed shape.";
 });
 
-$("#creature").hover(
-  function () {
-    $("#thought").stop(true, true).slideDown(300);
-    $("#status").text("The creature revealed a thought.");
-  },
-  function () {
-    $("#thought").stop(true, true).slideUp(300);
-    $("#status").text("The thought disappeared.");
-  }
-);
+creature.addEventListener("mouseenter", function () {
+  thought.style.display = "block";
+  status.textContent = "The creature revealed a thought.";
+});
 
+creature.addEventListener("mouseleave", function () {
+  thought.style.display = "none";
+  status.textContent = "The thought disappeared.";
+});
 
-$(document).keydown(function (event) {
+document.addEventListener("keydown", function (event) {
   if (event.code === "Space") {
-    following = !following; 
+    following = !following;
     if (following) {
-      $("#creature").addClass("following");
-      $("#status").text("The creature is now following your cursor. Press Space to stop.");
-      $(document).mousemove(function (e) {
-        if (following) {
-          $("#creature").css({
-            left: e.pageX - 60,
-            top: e.pageY - 60
-          });
-        }
-      });
+      creature.classList.add("following");
+      status.textContent = "The creature is now following your cursor. Press Space to stop.";
     } else {
-      $("#creature").removeClass("following");
-      $("#status").text("The creature stopped following your cursor. Press Space to start.");
+      creature.classList.remove("following");
+      status.textContent = "The creature stopped following your cursor. Press Space to start.";
     }
+  }
+});
+
+document.addEventListener("mousemove", function (event) {
+  if (following) {
+    creature.style.left = `${event.pageX - 60}px`;
+    creature.style.top = `${event.pageY - 60}px`;
   }
 });

@@ -5,7 +5,7 @@ function askNumber(whatNumber) {
 
   
     if (userNumber === null) {
-        $("#output").html("<p>You canceled the prompt. Try again!</p>");
+        document.querySelector("#output").innerHTML = "<p>You canceled the prompt. Try again!</p>";
         return;
     }
 
@@ -13,32 +13,27 @@ function askNumber(whatNumber) {
     userNumber = parseInt(userNumber);
 
     if (isNaN(userNumber)) {
-        $("#output").html("<p class='incorrect'>That's not a number! Please enter a valid number.</p>");
+        document.querySelector("#output").innerHTML = "<p class='incorrect'>That's not a number! Please enter a valid number.</p>";
         return;
     }
 
 
     if (userNumber === whatNumber) {
-        $("#output").html(`
+        document.querySelector("#output").innerHTML = `
             <p class='correct'>🎉 Correct! The number was ${whatNumber}.</p>
             <p>You guessed it right!</p>
-        `);
+        `;
     } else {
-        $("#output").html(`
+        document.querySelector("#output").innerHTML = `
             <p class='incorrect'>❌ Incorrect! The number was ${whatNumber}.</p>
             <p>Try again!</p>
-        `);
+        `;
     }
 }
 
 
-$(document).ready(function() {
+let randomNumber = Math.floor(Math.random() * 10) + 1;
 
-    let randomNumber = Math.floor(Math.random() * 10) + 1;
-
-
-    $("#good-button").click(function() {
-
-        askNumber(randomNumber);
-    });
+document.querySelector("#good-button").addEventListener("click", function () {
+    askNumber(randomNumber);
 });

@@ -9,39 +9,31 @@ let buttonCreature = {
 };
 
 
-$(document).ready(function() {
+const output = document.querySelector("#output");
+const needyButton = document.querySelector("#needy-button");
+const resetButton = document.querySelector("#reset-button");
 
-    $("#needy-button").click(function() {
+needyButton.addEventListener("click", function () {
+    count = count + 1;
+    let randomIndex = Math.floor(Math.random() * buttonCreature.moods.length);
+    let currentMood = buttonCreature.moods[randomIndex];
 
-        count = count + 1;
+    output.innerHTML = `
+        <p>Button has been clicked <strong>${count}</strong> times!</p>
+        <p>Current mood: <strong>${currentMood}</strong></p>
+        <p>${buttonCreature.name} loves ${buttonCreature.favoriteFood}!</p>
+    `;
 
-        let randomIndex = Math.floor(Math.random() * buttonCreature.moods.length);
-        let currentMood = buttonCreature.moods[randomIndex];
+    let randomColor = `rgb(${Math.floor(Math.random() * 256)}, ${Math.floor(Math.random() * 256)}, ${Math.floor(Math.random() * 256)})`;
+    output.style.backgroundColor = randomColor;
+});
 
-
-        console.log("Count:", count);
-        console.log("Random Mood:", currentMood);
-
-  
-        $("#output").html(`
-            <p>Button has been clicked <strong>${count}</strong> times!</p>
-            <p>Current mood: <strong>${currentMood}</strong></p>
-            <p>${buttonCreature.name} loves ${buttonCreature.favoriteFood}!</p>
-        `);
-
-        let randomColor = `rgb(${Math.floor(Math.random() * 256)}, ${Math.floor(Math.random() * 256)}, ${Math.floor(Math.random() * 256)})`;
-        $("#output").css("background-color", randomColor);
-    });
-
-
-    $("#reset-button").click(function() {
-        count = 0;
-        $("#output").html(`
-            <p>Button has been clicked <strong>${count}</strong> times!</p>
-            <p>Current mood: <strong>Reset!</strong></p>
-            <p>${buttonCreature.name} is ready for more ${buttonCreature.favoriteFood}!</p>
-        `);
-        $("#output").css("background-color", "white");
-        console.log("Count reset to 0");
-    });
+resetButton.addEventListener("click", function () {
+    count = 0;
+    output.innerHTML = `
+        <p>Button has been clicked <strong>${count}</strong> times!</p>
+        <p>Current mood: <strong>Reset!</strong></p>
+        <p>${buttonCreature.name} is ready for more ${buttonCreature.favoriteFood}!</p>
+    `;
+    output.style.backgroundColor = "white";
 });
