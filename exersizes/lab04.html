@@ -8,18 +8,20 @@
 
     <title>Lab 4</title>
 
+    <link rel="stylesheet" href="lab04.css">
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="lab04.js" defer></script>
 </head>
 
 <body>
+    <main class="lab-card">
+        <h1>Lab 4: Data Button</h1>
 
-    <h1>Lab 4: Data Button</h1>
+        <button id="needy-button" type="button">Click Me</button>
+        <button id="reset-button" type="button">Reset</button>
 
-    <button id="needy-button">Click Me</button>
-    <button id="reset-button">Reset</button>
-
-    <div id="output"></div>
+        <div id="output" aria-live="polite"></div>
+    </main>
 </body>
 
 </html>

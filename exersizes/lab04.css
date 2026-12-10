@@ -1,0 +1,81 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 40px 20px;
+    display: grid;
+    place-items: center;
+    font-family: Arial, sans-serif;
+    color: #24102e;
+    background: linear-gradient(
+        120deg,
+        #ff5b5b,
+        #ffad4d,
+        #fff36b,
+        #75dc7b,
+        #62cbff,
+        #8b75f4,
+        #e979dc,
+        #ff5b5b
+    );
+    background-size: 300% 300%;
+    animation: rainbow-shift 18s ease infinite;
+}
+
+.lab-card {
+    width: min(100%, 620px);
+    padding: 32px;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 12px 35px rgba(48, 15, 58, 0.2);
+}
+
+h1 {
+    margin-top: 0;
+}
+
+button {
+    margin: 0 8px 12px 0;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 8px;
+    color: white;
+    background: #593078;
+    font: inherit;
+    cursor: pointer;
+}
+
+button:hover,
+button:focus-visible {
+    background: #793f9e;
+}
+
+#output {
+    min-height: 48px;
+    margin-top: 12px;
+    padding: 4px 14px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.75);
+    line-height: 1.5;
+}
+
+@keyframes rainbow-shift {
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body {
+        animation: none;
+    }
+}

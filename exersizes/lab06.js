@@ -1,41 +1,45 @@
 
 let following = false;
 
-const creature = document.querySelector("#creature");
-const thought = document.querySelector("#thought");
-const status = document.querySelector("#status");
-
-creature.addEventListener("click", function () {
-  creature.classList.toggle("transformed");
-  status.textContent = "The creature changed shape.";
+$("#creature").click(function () {
+  $(this).toggleClass("transformed");
+  $("#status").text("The creature changed shape.");
 });
 
-creature.addEventListener("mouseenter", function () {
-  thought.style.display = "block";
-  status.textContent = "The creature revealed a thought.";
-});
+$("#creature").hover(
+  function () {
+    $("#thought").stop(true, true).slideDown(300);
+    $("#status").text("The creature revealed a thought.");
+  },
+  function () {
+    $("#thought").stop(true, true).slideUp(300);
+    $("#status").text("The thought disappeared.");
+  }
+);
 
-creature.addEventListener("mouseleave", function () {
-  thought.style.display = "none";
-  status.textContent = "The thought disappeared.";
-});
+$(document).keydown(function (event) {
+  if (event.key === " " || event.code === "Space") {
+    event.preventDefault();
+    if (event.repeat) {
+      return;
+    }
 
-document.addEventListener("keydown", function (event) {
-  if (event.code === "Space") {
     following = !following;
-    if (following) {
-      creature.classList.add("following");
-      status.textContent = "The creature is now following your cursor. Press Space to stop.";
+    $("#creature").toggleClass("following");
+
+    if (following === true) {
+      $("#status").text("The creature is following your cursor.");
     } else {
-      creature.classList.remove("following");
-      status.textContent = "The creature stopped following your cursor. Press Space to start.";
+      $("#status").text("The creature stopped following you.");
     }
   }
 });
 
-document.addEventListener("mousemove", function (event) {
-  if (following) {
-    creature.style.left = `${event.pageX - 60}px`;
-    creature.style.top = `${event.pageY - 60}px`;
+$(document).mousemove(function (event) {
+  if (following === true) {
+    $("#creature").css({
+      left: event.pageX - $("#scene").offset().left + 30,
+      top: event.pageY - $("#scene").offset().top + 30
+    });
   }
 });

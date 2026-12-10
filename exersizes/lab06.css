@@ -1,20 +1,60 @@
 body {
   font-family: Arial, sans-serif;
   margin: 30px;
+  background: linear-gradient(135deg, #160d2b, #32164a 55%, #182344);
+  color: #fff;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.75;
+  background-image:
+    radial-gradient(2px 2px at 12% 18%, #f8edff 50%, transparent 100%),
+    radial-gradient(1px 1px at 27% 72%, #e8c9f5 50%, transparent 100%),
+    radial-gradient(2px 2px at 43% 31%, #f8edff 50%, transparent 100%),
+    radial-gradient(1px 1px at 59% 84%, #d9c8ff 50%, transparent 100%),
+    radial-gradient(2px 2px at 76% 21%, #f8edff 50%, transparent 100%),
+    radial-gradient(1px 1px at 91% 61%, #e8c9f5 50%, transparent 100%),
+    radial-gradient(1px 1px at 83% 92%, #f8edff 50%, transparent 100%);
+  animation: sparkle 2.8s ease-in-out infinite alternate;
+}
+
+body > h1,
+body > p,
+#scene {
+  position: relative;
+  z-index: 1;
 }
 
 #scene {
   min-height: 500px;
-  background: lightyellow;
-  border: 2px solid black;
+  background: #f1e8fa;
+  border: 2px solid #a987c6;
   position: relative;
   overflow: hidden;
+}
+
+#scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 20px 24px, rgba(255, 255, 255, 0.95) 50%, transparent 100%),
+    radial-gradient(3px 3px at 68px 74px, rgba(112, 64, 158, 0.55) 50%, transparent 100%);
+  background-size: 120px 120px, 170px 170px;
+  animation: scene-sparkle 2.8s ease-in-out infinite alternate;
 }
 
 #creature {
   width: 120px;
   height: 120px;
-  background: pink;
+  background: #dda9cf;
   border-radius: 30px;
   padding: 20px;
   box-sizing: border-box;
@@ -24,6 +64,7 @@ body {
   top: 40px;
   transition: background 0.3s, border-radius 0.3s, transform 0.3s, box-shadow 0.3s;
   z-index: 2;
+  color: #24102e;
 }
 
 #thought {
@@ -31,26 +72,57 @@ body {
   position: absolute;
   left: 95px;
   top: -20px;
-  background: white;
-  border: 2px solid black;
+  background: #fffaff;
+  border: 2px solid #9673b3;
   border-radius: 20px;
   padding: 12px;
   width: 180px;
   z-index: 3;
   pointer-events: none;
+  color: #24102e;
 }
 
 .transformed {
-  background: lavender;
+  background: #bda7ed;
   border-radius: 50%;
   transform: scale(1.2) rotate(10deg);
 }
 
 .following {
-  box-shadow: 0 0 20px black;
+  box-shadow: 0 0 20px #a888e8;
 }
 
 #status {
   font-size: 20px;
   font-weight: bold;
+}
+
+@keyframes sparkle {
+  from {
+    opacity: 0.35;
+  }
+
+  to {
+    opacity: 0.95;
+  }
+}
+
+@keyframes scene-sparkle {
+  from {
+    opacity: 0.25;
+  }
+
+  to {
+    opacity: 0.8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    animation: none;
+  }
+
+  #scene::before {
+    animation: none;
+  }
 }
