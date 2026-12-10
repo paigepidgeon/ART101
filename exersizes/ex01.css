@@ -3,34 +3,32 @@ body {
     padding: 50px;
 }
 
-
-    from { transform: translateX(-100%); }
-    to { transform: translateX(100%); }
-
-
-
 h1,
 h2,
 h3,
-p, 
-p
-{
+p {
     color: hsl(248, 100%, 97%);
     font-family: sans-serif;
 }
- 
+
 img {
   border: 5px outset #98284d;
-}
-
-img
- {
     width: 300px;
-    align-items: center
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
 }
 
-h1 {text-align: center;}
-h2 {text-align: center;}
-h3 {text-align: center;}
-p {text-align: center;}
+h1,
+h2,
+p {
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 24px;
+    }
+}
 
