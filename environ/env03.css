@@ -82,6 +82,22 @@ body {
     background: #6a2c91;
 }
 
+.home-link {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    background: #35134d;
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.home-link:hover,
+.home-link:focus-visible {
+    background: #6a2c91;
+}
+
 #environment-output {
     min-height: 1.5em;
     line-height: 1.5;
