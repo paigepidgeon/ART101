@@ -1,10 +1,10 @@
 let count = 0;
 
 let buttonCreature = {
-    name: "Needy Button",
-    species: "interface creature",
-    favoriteFood: "clicks",
-    moods: ["sleepy", "nervous", "glowing", "dramatic", "hopeful", "confused"]
+    name: "The Midnight Moth",
+    species: "a tiny gothic interface spirit",
+    favoriteFood: "moonlight and pixel crumbs",
+    moods: ["drowsy", "curious", "glowing", "dramatic", "mischievous", "hopeful"]
 };
 
 $(document).ready(function () {
@@ -25,7 +25,7 @@ $(document).ready(function () {
             message = "<p>You clicked me " + count + " times.</p>";
             message = message + "<p>My current mood is " + currentMood + ".</p>";
             message = message + "<p>My name is " + buttonCreature.name + ".</p>";
-            message = message + "<p>I am an " + buttonCreature.species + ".</p>";
+            message = message + "<p>I am " + buttonCreature.species + ".</p>";
             message = message + "<p>My favorite food is " + buttonCreature.favoriteFood + ".</p>";
         }
 
