@@ -1,0 +1,99 @@
+body {
+    background-image: url("spiderwebackground.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    font-family: sans-serif;
+}
+
+#page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 30px;
+}
+
+.text-box,
+.data-panel {
+    background: rgba(255, 255, 255, 0.92);
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 8px;
+}
+
+.environment-zone {
+    min-height: 120px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-start;
+}
+
+.main-zone {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    align-items: center;
+    min-height: 300px;
+}
+
+.main-zone h1 {
+    margin: 0;
+}
+
+.scene-note {
+    max-width: 180px;
+}
+
+#spider {
+    width: 220px;
+    height: auto;
+    transition: transform 1s ease-in-out;
+}
+
+#spider:hover {
+    transform: rotate(360deg);
+}
+
+.data-panel h2 {
+    margin-top: 0;
+}
+
+.data-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.data-buttons button {
+    padding: 10px 14px;
+    border: 0;
+    border-radius: 6px;
+    background: #35134d;
+    color: white;
+    cursor: pointer;
+    font: inherit;
+}
+
+.data-buttons button:hover,
+.data-buttons button:focus-visible {
+    background: #6a2c91;
+}
+
+#environment-output {
+    min-height: 1.5em;
+    line-height: 1.5;
+}
+
+@media (max-width: 650px) {
+    #page {
+        padding: 10px;
+    }
+
+    .main-zone {
+        flex-direction: column;
+        gap: 10px;
+    }
+}

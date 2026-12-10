@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Environment 03: The Sploink Waiting World</title>
+    <link href="env03.css" rel="stylesheet" type="text/css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="env03.js" defer></script>
+</head>
+<body>
+    <div id="page">
+        <div class="environment-zone">
+            <p class="text-box">A web-covered sky watches over the waiting world.</p>
+        </div>
+
+        <div class="main-zone">
+            <h1 class="text-box">Mr. Sploink</h1>
+            <img src="spider.png.png" alt="Mr. Sploink, a spider character" id="spider">
+            <p class="scene-note text-box">Waiting for an unexpected Sploink.</p>
+        </div>
+
+        <section class="data-panel" aria-labelledby="data-heading">
+            <h2 id="data-heading">Discover this world</h2>
+            <div class="data-buttons">
+                <button id="show-title" type="button">Name the world</button>
+                <button id="show-elements" type="button">List its elements</button>
+                <button id="show-entity" type="button">Meet Mr. Sploink</button>
+                <button id="count-clicks" type="button">Count discoveries</button>
+            </div>
+            <div id="environment-output" aria-live="polite"></div>
+        </section>
+    </div>
+</body>
+</html>
