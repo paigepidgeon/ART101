@@ -3,16 +3,17 @@ function askNumber(whatNumber) {
 
     let userNumber = prompt("Guess a number between 1 and 10:");
 
+  
     if (userNumber === null) {
         document.querySelector("#output").innerHTML = "<p>You canceled the prompt. Try again!</p>";
         return;
     }
 
-    userNumber = Number(userNumber.trim());
 
-    if (!Number.isInteger(userNumber) || userNumber < 1 || userNumber > 10) {
-        document.querySelector("#output").innerHTML =
-            "<p class='incorrect'>Enter a whole number from 1 to 10.</p>";
+    userNumber = parseInt(userNumber);
+
+    if (isNaN(userNumber)) {
+        document.querySelector("#output").innerHTML = "<p class='incorrect'>That's not a number! Please enter a valid number.</p>";
         return;
     }
 
